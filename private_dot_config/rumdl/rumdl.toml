@@ -1,0 +1,13 @@
+[MD013]
+line-length = 100
+code-blocks = false
+tables = false
+headings = false
+reflow = true
+reflow-mode = "semantic-line-breaks"
+reflow-length-exemptions = true
+
+[MD060]
+enabled = true
+style = "aligned-no-space"
+max-width = 0

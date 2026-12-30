@@ -1,0 +1,32 @@
+{
+  {- /* chezmoi:modify-template */ -
+  }
+}
+{
+  {- /* Merge the settings below into the existing file, so keys that pi writes itself are kept. */ -
+  }
+}
+{
+  {- $current := dict -
+  }
+}
+{
+  {- if trim .chezmoi.stdin -
+  }
+}
+{
+  {-   $current = fromJson .chezmoi.stdin -
+  }
+}
+{
+  {- end -
+  }
+}
+{
+  {- $desired := includeTemplate "private_dot_pi/agent/settings.json.tmpl" . | fromJson -
+  }
+}
+{
+  {- mergeOverwrite $current $desired | toPrettyJson "  "
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "packages": ["npm:pi-web-access", "npm:pi-subagents"],
+  "defaultProvider": "llama-swap",
+  "defaultModel": "qwen4-35b",
+  "defaultThinkingLevel": "medium",
+  "defaultTools": ["+codemode", "+tool_search"],
+  "retry": {
+    "enabled": true,
+    "maxRetries": 2,
+    "baseDelayMs": 500,
+    "maxAgentDelayMs": 3000,
+    "provider": { "maxRetries": 0 }
+  },
+  "subagents": {
+    "defaultModel": "llama-swap/qwen4-35b",
+    "defaultThinking": "medium",
+    "agentOverrides": {
+      "researcher": {
+        "subagentOnlyExtensions": ["{{ .chezmoi.homeDir }}/.pi/agent/npm/node_modules/pi-web-access/dist/index.js"]
+      },
+      "evidence-auditor": {
+        "subagentOnlyExtensions": ["{{ .chezmoi.homeDir }}/.pi/agent/npm/node_modules/pi-web-access/dist/index.js"]
+      }
+    }
+  }
+}

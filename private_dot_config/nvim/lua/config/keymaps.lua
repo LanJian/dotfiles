@@ -31,7 +31,7 @@ map("", "Q", "gq", { desc = "Format with gq" })
 map("n", "<leader>=", "gg=G<C-o>", { desc = "Re-indent file" })
 
 -- Disable yanking replaced text
-map("x", "p", '"_dP')
+map("x", "p", "P")
 
 -- Custom commands
 vim.api.nvim_create_user_command("DiffOrig", function()

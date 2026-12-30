@@ -10,7 +10,14 @@
           "id": "qwen4-35b",
           "name": "Qwen4 35B-A3B",
           "reasoning": true,
-          "thinkingLevelMap": { "minimal": null, "low": null, "high": null },
+          "thinkingLevelMap": {
+            "off": "off",
+            "minimal": null,
+            "low": "low",
+            "medium": "high",
+            "high": null,
+            "xhigh": "xhigh"
+          },
           "input": ["text"],
           "contextWindow": 131072,
           "maxTokens": 32768,
@@ -18,7 +25,14 @@
           "samplingParamsByThinkingLevel": {
             "off": { "temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5 }
           },
-          "compat": { "thinkingFormat": "qwen-chat-template" }
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": { "$var": "thinking.enabled" },
+              "preserve_thinking": true,
+              "reasoning_effort": { "$var": "thinking.effort" }
+            }
+          }
         },
         {
           "id": "qwen3.5-9b",
